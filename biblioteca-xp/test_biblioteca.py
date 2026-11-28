@@ -32,5 +32,12 @@ def test_no_se_puede_devolver_el_libro_no_prestado():
     with pytest.raises(Exception):
         b.devolver("L1")
 
+def test_listar_prestamos_pendientes():
+    b = Biblioteca()
+    b.agregar_libro("L1","Cien años de soledad")
+    b.agregar_libro("L2","El amor en los tiempos del cólera")
+    b.prestar("L1", "Juan")
+    assert b.listar_prestamos_pendientes() == [("L1", "Cien años de soledad", "Juan")]
+
 
         
