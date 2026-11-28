@@ -18,3 +18,5 @@ def test_no_se_puede_prestar_libro_no_disponible():
     b.prestar("L1", "Juan")
     with pytest.raises(Exception):
         b.prestar("L1", "Pedro")
+
+        
